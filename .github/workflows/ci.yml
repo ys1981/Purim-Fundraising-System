@@ -43,9 +43,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Rebuild SQLite for Node.js test runner
+        run: npm rebuild better-sqlite3 --build-from-source
       - run: node --check src/main.cjs && node --check src/preload.cjs && node --check src/store.cjs && node --check src/security.cjs && node --check src/renderer.js && node --check src/map-view.js
       - run: npm test
-      - name: Force rebuild native modules for Electron (not system Node)
+      - name: Rebuild native modules for packaged Electron
         shell: pwsh
         run: |
           $env:npm_config_build_from_source = 'true'
