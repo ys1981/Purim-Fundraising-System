@@ -43,11 +43,15 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm rebuild better-sqlite3
       - run: node --check src/main.cjs && node --check src/preload.cjs && node --check src/store.cjs && node --check src/security.cjs && node --check src/renderer.js && node --check src/map-view.js
       - run: npm test
-      - name: Rebuild native modules for the packaged Electron runtime
-        run: npx electron-builder install-app-deps
+      - name: Force rebuild native modules for Electron (not system Node)
+        shell: pwsh
+        run: |
+          $env:npm_config_build_from_source = 'true'
+          npx electron-builder install-app-deps
+      - name: Verify SQLite loads inside the exact Electron runtime
+        run: npx electron scripts/native-smoke.cjs
       - run: npm run build:win
       - name: Generate installer SHA-256 checksum
         shell: pwsh
