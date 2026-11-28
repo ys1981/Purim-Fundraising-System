@@ -36,6 +36,8 @@
         "nsis"
       ],
       "signAndEditExecutable": false,
+      "requestedExecutionLevel": "asInvoker",
+      "fileDescription": "מערכת שולחנית לניהול מגבית פורים",
       "artifactName": "Campaign-Manager-Setup-${version}.${ext}"
     },
     "nsis": {
